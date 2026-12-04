@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuietConnect | My Doubts & Replies</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f3ff;
+    color: #292044;
+    padding: 25px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    color: #6544b5;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #716987;
+    line-height: 1.5;
+}
+
+.search-box, .doubt-card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(50, 30, 90, 0.07);
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d9d1ee;
+    border-radius: 9px;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+button {
+    background: #7049c6;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #5634a5;
+}
+
+#message {
+    margin-top: 12px;
+    color: #6544b5;
+    line-height: 1.5;
+}
+
+.doubt-card h3 {
+    color: #6544b5;
+    margin-bottom: 12px;
+}
+
+.detail {
+    margin: 9px 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.reply {
+    background: #f1edff;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-block;
+    background: #eee9ff;
+    color: #6040a9;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.question-image {
+    display: block;
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid #e3dcf3;
+}
+
+.image-label {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #6544b5;
+}
+
+.empty {
+    text-align: center;
+    color: #777;
+    padding: 25px;
+}
+
+.back {
+    display: inline-block;
+    color: #6544b5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+/* Notification System Styles */
+.notif-container {
+    position: relative;
+    display: inline-block;
+}
+
+.notif-bell-btn {
+    position: relative;
+    background: white;
+    border: 1px solid #dcd3f5;
+    color: #6544b5;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(50, 30, 90, 0.06);
+    transition: all 0.25s ease;
+}
+
+.notif-bell-btn:hover {
+    background: #6544b5;
+    color: white;
+    transform: scale(1.05);
+}
+
+.notif-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: #e53935;
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    min-width: 19px;
+    height: 19px;
+    line-height: 19px;
+    border-radius: 10px;
+    text-align: center;
+    padding: 0 4px;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(229, 57, 53, 0.4);
+    animation: pulseBadge 1.8s infinite;
+}
+
+@keyframes pulseBadge {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+.notif-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 360px;
+    max-width: 90vw;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(45, 30, 85, 0.18);
+    border: 1px solid #e7e2f5;
+    z-index: 1000;
+    overflow: hidden;
+    display: none;
+    animation: fadeInDropdown 0.2s ease-out;
+}
+
+@keyframes fadeInDropdown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.notif-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: #faf8ff;
+    border-bottom: 1px solid #eeeaf7;
+}
+
+.notif-header h4 {
+    margin: 0;
+    font-size: 14px;
+    color: #312752;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mark-all-read-btn {
+    background: transparent;
+    border: none;
+    color: #6544b5;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.mark-all-read-btn:hover {
+    background: #eeedff;
+}
+
+.notif-list {
+    max-height: 380px;
+    overflow-y: auto;
+}
+
+.notif-item {
+    padding: 13px 18px;
+    border-bottom: 1px solid #f4f1fa;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.notif-item:hover {
+    background: #f8f6ff;
+}
+
+.notif-item.unread {
+    background: #f4f0ff;
+    border-left: 3px solid #6544b5;
+}
+
+.notif-item-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.notif-item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notif-item-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2b2344;
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notif-item-text {
+    font-size: 12px;
+    color: #615a77;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.notif-item-time {
+    font-size: 10px;
+    color: #9892ab;
+    margin-top: 4px;
+}
+
+.notif-empty {
+    padding: 30px 20px;
+    text-align: center;
+    color: #9d96b3;
+    font-size: 13px;
+}
+
+.notif-toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.notif-toast {
+    background: white;
+    color: #2b2344;
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 30px rgba(35, 20, 75, 0.22);
+    border: 1px solid #ddd5f5;
+    border-left: 5px solid #6544b5;
+    min-width: 300px;
+    max-width: 420px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    pointer-events: auto;
+    animation: slideInToast 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+@keyframes slideInToast {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.notif-toast-icon {
+    font-size: 24px;
+}
+
+.notif-toast-body {
+    flex: 1;
+}
+
+.notif-toast-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2b2344;
+    margin-bottom: 3px;
+}
+
+.notif-toast-desc {
+    font-size: 12px;
+    color: #5c5573;
+    line-height: 1.4;
+}
+
+.notif-toast-close {
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    color: #999;
+    cursor: pointer;
+    padding: 2px 5px;
+    line-height: 1;
+}
+
+.notif-toast-close:hover {
+    color: #333;
+}
+
+.doubt-card.highlight {
+    animation: highlightPulse 2s ease-out;
+}
+
+@keyframes highlightPulse {
+    0% { box-shadow: 0 0 0 4px #7049c6, 0 8px 30px rgba(112, 73, 198, 0.3); }
+    100% { box-shadow: 0 5px 20px rgba(50, 30, 90, 0.07); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <a class="back" href="index.html">← Back to Home</a>
+        <div class="notif-container">
+            <button class="notif-bell-btn" id="notifBell" onclick="toggleNotificationDropdown()" title="Notifications">
+                🔔
+                <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown">
+                <div class="notif-header">
+                    <h4>🔔 My Notifications</h4>
+                    <button class="mark-all-read-btn" onclick="markAllNotificationsRead()">Mark all read</button>
+                </div>
+                <div class="notif-list" id="notifList">
+                    <div class="notif-empty">No notifications yet.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="header">
+        <h1>My Doubts & Replies</h1>
+        <p>Enter your QuietConnect student code to view all your doubts and teacher replies.</p>
+    </div>
+
+    <div class="search-box">
+        <label for="studentCode">Your Student Code</label>
+
+        <input
+            type="text"
+            id="studentCode"
+            placeholder="Example: STU-XXXXXXXXXXXXXXXX"
+        >
+
+        <button onclick="loadMyDoubts()">View My Doubts</button>
+
+        <p id="message"></p>
+    </div>
+
+    <div id="doubtsList"></div>
+
+</div>
+
+<script>
+// Load registered student session (auth guard)
+let currentStudent = null;
+try { currentStudent = JSON.parse(localStorage.getItem("quietconnect_student_user") || "null"); } catch(e) {}
+
+const savedCode = (currentStudent && currentStudent.student_id)
+    ? currentStudent.student_id
+    : localStorage.getItem("quietconnect_student_code");
+
+if (savedCode) {
+    document.getElementById("studentCode").value = savedCode;
+}
+
+// If logged in as a registered student, hide manual code input and auto-load
+if (currentStudent && currentStudent.student_id) {
+    const searchBox = document.querySelector(".search-box");
+    if (searchBox) {
+        searchBox.innerHTML = `
+            <div style="display:flex;align-items:center;gap:14px;padding:6px 0;">
+                <div style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex-shrink:0;">
+                    ${(currentStudent.full_name||'S')[0].toUpperCase()}
+                </div>
+                <div>
+                    <div style="font-size:15px;font-weight:800;color:#1e1b4b;">${currentStudent.full_name || 'Student'}</div>
+                    <div style="font-size:12px;color:#6366f1;font-weight:600;">ID: ${currentStudent.student_id} &nbsp;|&nbsp; ${currentStudent.usn||''}</div>
+                </div>
+                <button onclick="logoutFromReplies()" style="margin-left:auto;background:#fee2e2;border:1px solid #fecaca;color:#dc2626;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;">Logout</button>
+            </div>
+        `;
+    }
+    // Auto-load doubts without user action
+    setTimeout(loadMyDoubts, 300);
+}
+
+function logoutFromReplies() {
+    if (!confirm("Log out?")) return;
+    localStorage.removeItem("quietconnect_student_user");
+    localStorage.removeItem("quietconnect_student_code");
+    window.location.href = "login.html";
+}
+
+document.getElementById("studentCode").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        loadMyDoubts();
+    }
+});
+
+async function loadMyDoubts() {
+
+    const code = document.getElementById("studentCode").value.trim();
+    const message = document.getElementById("message");
+    const list = document.getElementById("doubtsList");
+
+    list.replaceChildren();
+
+    if (!code) {
+        message.textContent = "Please enter your student code.";
+        return;
+    }
+
+    localStorage.setItem("quietconnect_student_code", code);
+
+    message.textContent = "Loading your doubts...";
+
+    try {
+
+        const response = await fetch(
+            "/api/my-doubts?student_code=" + encodeURIComponent(code)
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            message.textContent =
+                result.message || "Unable to load your doubts.";
+            return;
+        }
+
+        const doubts = result.doubts || [];
+
+        if (doubts.length === 0) {
+
+            message.textContent = "";
+
+            const empty = document.createElement("div");
+            empty.className = "empty";
+            empty.textContent = "No doubts found for this student code.";
+
+            list.appendChild(empty);
+            return;
+        }
+
+        message.textContent = "Found " + doubts.length + " doubt(s).";
+
+        doubts.forEach((doubt, index) => {
+
+            const card = document.createElement("div");
+            card.className = "doubt-card";
+            card.id = "doubt-card-" + doubt.id;
+
+            const heading = document.createElement("h3");
+            heading.textContent = "Doubt " + (index + 1);
+
+            card.appendChild(heading);
+
+            addDetail(card, "Subject", doubt.subject);
+            addDetail(card, "Question", doubt.question);
+            addDetail(card, "Date", doubt.created_at || "Not available");
+
+            // Display uploaded question image
+            addQuestionImage(card, doubt);
+
+            // Display status
+            const status = document.createElement("span");
+            const isAnswered = doubt.status === "Answered" || Boolean(doubt.teacher_reply);
+            status.className = isAnswered ? "status replied" : "status";
+            status.textContent = isAnswered ? "Answered" : (doubt.status || "Pending");
+            if (isAnswered) {
+                status.style.background = "#e0f7e9";
+                status.style.color = "#187844";
+            }
+
+            card.appendChild(status);
+
+            // Display teacher reply
+            const reply = document.createElement("div");
+            reply.className = "reply";
+
+            const teacher = doubt.teacher_name || "Teacher";
+            const answer = doubt.teacher_reply || "";
+
+            if (answer.trim()) {
+                reply.textContent = teacher + " replied: " + answer;
+            } else {
+                reply.textContent = "Teacher reply is pending.";
+            }
+
+            card.appendChild(reply);
+
+            list.appendChild(card);
+        });
+
+    } catch (error) {
+
+        message.textContent =
+            "Could not connect to the server. The backend must be running to load real replies.";
+
+    }
+}
+
+
+// Display uploaded question image
+function addQuestionImage(parent, doubt) {
+
+    const imageValue = doubt.image_url || doubt.image_path;
+
+    if (!imageValue) {
+        return;
+    }
+
+    let imageURL;
+
+    if (/^https?:\/\//i.test(imageValue)) {
+
+        try {
+            const parsedURL = new URL(imageValue);
+
+            // Only display images hosted on this application
+            if (parsedURL.origin !== window.location.origin) {
+                return;
+            }
+
+            imageURL = parsedURL.href;
+
+        } catch (error) {
+            return;
+        }
+
+    } else {
+
+        imageURL = "/" + imageValue.replace(/^\/+/, "");
+    }
+
+    const label = document.createElement("p");
+    label.className = "image-label";
+    label.textContent = "Uploaded Question Image:";
+
+    const image = document.createElement("img");
+    image.className = "question-image";
+    image.src = imageURL;
+    image.alt = "Uploaded question";
+
+    image.onerror = function() {
+        label.textContent = "Uploaded image could not be displayed.";
+        image.remove();
+    };
+
+    parent.appendChild(label);
+    parent.appendChild(image);
+}
+
+
+// Add doubt details
+function addDetail(parent, label, value) {
+
+    const paragraph = document.createElement("p");
+    paragraph.className = "detail";
+
+    const strong = document.createElement("strong");
+    strong.textContent = label + ": ";
+
+    const text = document.createElement("span");
+    text.textContent = value || "Not available";
+
+    paragraph.appendChild(strong);
+    paragraph.appendChild(text);
+
+    parent.appendChild(paragraph);
+}
+
+// ==========================================
+// REAL-TIME NOTIFICATIONS FOR STUDENT
+// ==========================================
+let knownNotificationIds = new Set();
+let isInitialNotifLoad = true;
+
+function escapeHTML(str) {
+    if (!str) return "";
+    return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[m]);
+}
+
+function playNotificationChime() {
+    try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(659.25, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.35);
+    } catch (e) {}
+}
+
+function showToastAlert(title, message, doubtId) {
+    playNotificationChime();
+    let container = document.getElementById("notifToastContainer");
+    if (!container) {
+        container = document.createElement("div");
+        container.id = "notifToastContainer";
+        container.className = "notif-toast-container";
+        document.body.appendChild(container);
+    }
+
+    const toast = document.createElement("div");
+    toast.className = "notif-toast";
+    toast.innerHTML = `
+        <div class="notif-toast-icon">💬</div>
+        <div class="notif-toast-body">
+            <div class="notif-toast-title">${escapeHTML(title)}</div>
+            <div class="notif-toast-desc">${escapeHTML(message)}</div>
+        </div>
+        <button class="notif-toast-close" onclick="this.parentElement.remove()">✕</button>
+    `;
+
+    if (doubtId) {
+        toast.style.cursor = "pointer";
+        toast.onclick = (e) => {
+            if (e.target.classList.contains("notif-toast-close")) return;
+            focusDoubtCard(doubtId);
+            toast.remove();
+        };
+    }
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        if (toast.parentElement) {
+            toast.style.opacity = "0";
+            toast.style.transform = "translateX(40px)";
+            setTimeout(() => toast.remove(), 300);
+        }
+    }, 6000);
+}
+
+function focusDoubtCard(doubtId) {
+    const card = document.getElementById("doubt-card-" + doubtId);
+    if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("highlight");
+        setTimeout(() => card.classList.remove("highlight"), 3000);
+    }
+}
+
+function toggleNotificationDropdown() {
+    const dropdown = document.getElementById("notifDropdown");
+    if (!dropdown) return;
+    const isHidden = dropdown.style.display === "none" || dropdown.style.display === "";
+    dropdown.style.display = isHidden ? "block" : "none";
+}
+
+document.addEventListener("click", function(event) {
+    const wrapper = document.querySelector(".notif-container");
+    const dropdown = document.getElementById("notifDropdown");
+    if (wrapper && dropdown && !wrapper.contains(event.target)) {
+        dropdown.style.display = "none";
+    }
+});
+
+async function fetchStudentNotifications() {
+    const code = document.getElementById("studentCode").value.trim() || savedCode;
+    if (!code) {
+        const badge = document.getElementById("notifBadge");
+        if (badge) badge.style.display = "none";
+        const list = document.getElementById("notifList");
+        if (list) {
+            list.innerHTML = `<div class="notif-empty">Enter your Student Code above to view notifications.</div>`;
+        }
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/notifications?type=STUDENT&target=" + encodeURIComponent(code));
+        if (!response.ok) return;
+        const data = await response.json();
+        if (!data.success) return;
+
+        const badge = document.getElementById("notifBadge");
+        const list = document.getElementById("notifList");
+        const unreadCount = data.unread_count || 0;
+
+        if (badge) {
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount > 99 ? "99+" : unreadCount;
+                badge.style.display = "block";
+            } else {
+                badge.style.display = "none";
+            }
+        }
+
+        const notifications = data.notifications || [];
+
+        let hasNewReplies = false;
+        notifications.forEach(n => {
+            if (!knownNotificationIds.has(n.id)) {
+                knownNotificationIds.add(n.id);
+                if (!isInitialNotifLoad && n.is_read === 0) {
+                    showToastAlert(n.title, n.message, n.doubt_id);
+                    hasNewReplies = true;
+                }
+            }
+        });
+
+        // Automatically reload doubts list if a new reply arrived
+        if (hasNewReplies) {
+            loadMyDoubts();
+        }
+
+        isInitialNotifLoad = false;
+
+        if (list) {
+            list.replaceChildren();
+            if (notifications.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "notif-empty";
+                empty.textContent = "No notifications yet.";
+                list.appendChild(empty);
+                return;
+            }
+
+            notifications.forEach(n => {
+                const item = document.createElement("div");
+                item.className = "notif-item" + (n.is_read === 0 ? " unread" : "");
+                item.innerHTML = `
+                    <div class="notif-item-icon">💬</div>
+                    <div class="notif-item-content">
+                        <div class="notif-item-title">
+                            <span>${escapeHTML(n.title)}</span>
+                            ${n.is_read === 0 ? '<span style="color:#6544b5;font-size:16px;">•</span>' : ''}
+                        </div>
+                        <div class="notif-item-text">${escapeHTML(n.message)}</div>
+                        <div class="notif-item-time">${escapeHTML(n.created_at || "")}</div>
+                    </div>
+                `;
+
+                item.onclick = async () => {
+                    await markNotificationAsRead(n.id);
+                    if (n.doubt_id) {
+                        focusDoubtCard(n.doubt_id);
+                    }
+                    const dropdown = document.getElementById("notifDropdown");
+                    if (dropdown) dropdown.style.display = "none";
+                    fetchStudentNotifications();
+                };
+
+                list.appendChild(item);
+            });
+        }
+    } catch (e) {}
+}
+
+async function markNotificationAsRead(id) {
+    try {
+        const params = new URLSearchParams();
+        params.append("id", id);
+        await fetch("/api/notifications/mark-read", {
+            method: "POST",
+            headers: {"Content-Type": "application/x-www-form-urlencoded"},
+            body: params.toString()
+        });
+    } catch (e) {}
+}
+
+async function markAllNotificationsRead() {
+    const code = document.getElementById("studentCode").value.trim() || savedCode;
+    if (!code) return;
+    try {
+        const params = new URLSearchParams();
+        params.append("all", "1");
+        params.append("type", "STUDENT");
+        params.append("target", code);
+        await fetch("/api/notifications/mark-read", {
+            method: "POST",
+            headers: {"Content-Type": "application/x-www-form-urlencoded"},
+            body: params.toString()
+        });
+        fetchStudentNotifications();
+    } catch (e) {}
+}
+
+// Automatically load doubts on page visit if student code is saved
+if (savedCode) {
+    loadMyDoubts();
+}
+
+fetchStudentNotifications();
+setInterval(fetchStudentNotifications, 5000);
+</script>
+
+</body>
+</html>

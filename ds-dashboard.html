@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuietConnect | Ms Chaitra - Data Science</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{background:#f5f5fb;color:#292744}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#211b43;color:white;padding:30px 18px;flex-shrink:0}
+.logo{font-size:25px;font-weight:800;padding:0 12px;margin-bottom:8px}
+.logo span{color:#b9a4ff}
+.tagline{color:#aaa2c5;font-size:11px;padding:0 12px;margin-bottom:42px}
+.menu-title{color:#9289b2;font-size:11px;font-weight:700;padding:0 12px;margin-bottom:15px;letter-spacing:1px}
+.nav-btn{width:100%;display:block;padding:15px 13px;margin-bottom:9px;border:0;border-radius:10px;color:#c9c2df;background:transparent;text-align:left;font-size:13px;cursor:pointer;font-weight:600}
+.nav-btn:hover,.nav-btn.active{background:#7355c8;color:white}
+.sidebar-bottom{margin-top:65px;padding:16px 12px;border-top:1px solid #40375f;color:#aaa2c5;font-size:12px;line-height:1.7}
+.main{flex:1;min-width:0}
+.topbar{background:white;padding:19px 35px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eceaf3}
+.topbar h3{font-size:16px}
+.teacher-profile{display:flex;align-items:center;gap:12px}
+.avatar{width:40px;height:40px;border-radius:50%;background:#e8dfff;color:#6748b8;display:grid;place-items:center;font-weight:800}
+.teacher-profile small{color:#888}
+.content{padding:32px 35px;max-width:1250px;margin:auto}
+.welcome{background:linear-gradient(120deg,#6344b6,#9677e8);color:white;padding:32px;border-radius:18px;margin-bottom:26px;box-shadow:0 10px 25px #7556bd30}
+.welcome h1{font-size:27px;margin-bottom:10px}
+.welcome p{font-size:13px;line-height:1.7;color:#eee8ff}
+.subject-pill{display:inline-block;background:#ffffff25;border:1px solid #ffffff50;padding:9px 15px;border-radius:30px;margin-top:18px;font-size:12px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:27px}
+.stat-card{background:white;padding:22px;border-radius:15px;border:1px solid #eeeaf7;box-shadow:0 4px 15px #29274408}
+.stat-icon{font-size:23px;margin-bottom:15px}
+.stat-card h2{font-size:27px;margin-bottom:5px}
+.stat-card p{color:#89869d;font-size:12px}
+.section{display:none;background:white;border-radius:16px;padding:27px;border:1px solid #eeeaf7;box-shadow:0 4px 15px #29274408}
+.section.active{display:block}
+.section-heading{margin-bottom:23px}
+.section-heading h2{font-size:20px;margin-bottom:7px}
+.section-heading p{font-size:12px;color:#89869d}
+.question-card{border:1px solid #eeeaf5;background:#fcfbff;border-radius:13px;padding:20px;margin-bottom:15px}
+.question-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.student{font-size:13px;font-weight:700}
+.status{background:#fff1d5;color:#a16b00;padding:6px 11px;border-radius:20px;font-size:10px;font-weight:700}
+.status.replied{background:#e0f7e9;color:#187844}
+.question-card p{color:#55516d;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.question-image{display:block;max-width:100%;max-height:350px;object-fit:contain;margin-top:15px;border-radius:10px;border:1px solid #e5e0ef;background:white}
+.image-label{font-size:11px;color:#777;margin-top:12px}
+.reply-link{border:0;background:#eee8ff;color:#6344b6;padding:9px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:14px;font-size:12px}
+label{display:block;font-size:12px;font-weight:700;margin:16px 0 8px}
+textarea{width:100%;border:1px solid #e2deed;border-radius:10px;padding:13px;outline:none;font-size:13px;background:#fcfbff;min-height:110px;resize:vertical}
+textarea:focus{border-color:#7959ca}
+.primary-btn{background:#6848bd;color:white;border:0;padding:13px 22px;border-radius:9px;font-weight:700;cursor:pointer;margin-top:17px}
+.primary-btn:disabled{opacity:.6;cursor:not-allowed}
+.reply-card{background:#f8f5ff;padding:19px;border-radius:12px;margin-bottom:14px;border-left:4px solid #7959ca;font-size:13px;line-height:1.8}
+.empty{padding:25px 10px;text-align:center;color:#9994aa;font-size:13px}
+#message{margin-top:12px;font-size:12px;color:#6344b6}
+.meta{font-size:11px;color:#999;margin-top:8px}
+footer{text-align:center;padding:25px;font-size:11px;color:#9994aa}
+/* Notification System Styles */
+.notif-container{position:relative;display:inline-block}
+.notif-bell-btn{position:relative;background:#f0ecfc;border:1px solid #dcd3f5;color:#5d3ebc;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;cursor:pointer;transition:all .25s ease}
+.notif-bell-btn:hover{background:#6c46cd;color:white;transform:scale(1.05)}
+.notif-badge{position:absolute;top:-4px;right:-4px;background:#e53935;color:white;font-size:11px;font-weight:800;min-width:19px;height:19px;line-height:19px;border-radius:10px;text-align:center;padding:0 4px;border:2px solid white;box-shadow:0 2px 6px rgba(229,57,53,.4);animation:pulseBadge 1.8s infinite}
+@keyframes pulseBadge{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.notif-dropdown{position:absolute;top:calc(100% + 12px);right:0;width:360px;max-width:90vw;background:white;border-radius:16px;box-shadow:0 12px 40px rgba(45,30,85,.18);border:1px solid #e7e2f5;z-index:1000;overflow:hidden;display:none;animation:fadeInDropdown .2s ease-out}
+@keyframes fadeInDropdown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.notif-header{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;background:#faf8ff;border-bottom:1px solid #eeeaf7}
+.notif-header h4{margin:0;font-size:14px;color:#312752;display:flex;align-items:center;gap:6px}
+.mark-all-read-btn{background:transparent;border:none;color:#6c46cd;font-size:12px;font-weight:600;cursor:pointer;padding:4px 8px;border-radius:6px}
+.mark-all-read-btn:hover{background:#eee8fc}
+.notif-list{max-height:380px;overflow-y:auto}
+.notif-item{padding:13px 18px;border-bottom:1px solid #f4f1fa;cursor:pointer;transition:background .2s;display:flex;gap:12px;align-items:flex-start}
+.notif-item:hover{background:#f8f6ff}
+.notif-item.unread{background:#f4f0ff;border-left:3px solid #6c46cd}
+.notif-item-icon{font-size:18px;flex-shrink:0;margin-top:2px}
+.notif-item-content{flex:1;min-width:0}
+.notif-item-title{font-size:13px;font-weight:700;color:#2b2344;margin-bottom:3px;display:flex;justify-content:space-between;align-items:center}
+.notif-item-text{font-size:12px;color:#615a77;line-height:1.4;overflow-wrap:anywhere}
+.notif-item-time{font-size:10px;color:#9892ab;margin-top:4px}
+.notif-empty{padding:30px 20px;text-align:center;color:#9d96b3;font-size:13px}
+.notif-toast-container{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.notif-toast{background:white;color:#2b2344;border-radius:14px;padding:16px 20px;box-shadow:0 10px 30px rgba(35,20,75,.22);border:1px solid #ddd5f5;border-left:5px solid #6c46cd;min-width:300px;max-width:420px;display:flex;align-items:flex-start;gap:14px;pointer-events:auto;animation:slideInToast .35s cubic-bezier(.18,.89,.32,1.28);transition:opacity .3s,transform .3s}
+@keyframes slideInToast{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+.notif-toast-icon{font-size:24px}
+.notif-toast-body{flex:1}
+.notif-toast-title{font-size:13px;font-weight:700;color:#2b2344;margin-bottom:3px}
+.notif-toast-desc{font-size:12px;color:#5c5573;line-height:1.4}
+.notif-toast-close{background:transparent;border:none;font-size:16px;color:#999;cursor:pointer;padding:2px 5px;line-height:1}
+.notif-toast-close:hover{color:#333}
+
+@media(max-width:750px){
+.layout{display:block}
+.sidebar{width:100%;padding:18px}
+.tagline{margin-bottom:18px}
+.sidebar-bottom{display:none}
+.nav-btn{display:inline-block;width:auto;margin:3px}
+.topbar{padding:16px}
+.content{padding:20px 15px}
+.stats{grid-template-columns:1fr}
+.welcome h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="logo">Quiet<span>Connect</span></div>
+    <div class="tagline">STUDENT–TEACHER PORTAL</div>
+    <div class="menu-title">TEACHER MENU</div>
+
+    <button class="nav-btn active" onclick="openTab('doubts',this)">✉ &nbsp; Student Doubts</button>
+    <button class="nav-btn" onclick="openTab('reply',this)">✎ &nbsp; Teacher Reply</button>
+    <button class="nav-btn" onclick="openTab('replies',this)">✓ &nbsp; Replies for Students</button>
+
+    <div class="sidebar-bottom">
+        <strong>QuietConnect</strong><br>
+        Your voice matters.<br>
+        Every question deserves an answer.
+    </div>
+</aside>
+
+<main class="main">
+
+<div class="topbar">
+    <h3>Teacher Dashboard</h3>
+    <div style="display:flex;align-items:center;gap:18px;">
+        <div class="notif-container">
+            <button class="notif-bell-btn" id="notifBell" onclick="toggleNotificationDropdown()" title="Notifications">
+                🔔
+                <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown">
+                <div class="notif-header">
+                    <h4>🔔 Notifications</h4>
+                    <button class="mark-all-read-btn" onclick="markAllNotificationsRead()">Mark all read</button>
+                </div>
+                <div class="notif-list" id="notifList">
+                    <div class="notif-empty">Loading notifications...</div>
+                </div>
+            </div>
+        </div>
+        <div class="teacher-profile">
+            <div class="avatar">C</div>
+            <div>
+                <strong style="font-size:13px;">Ms Chaitra</strong><br>
+                <small>Data Science Faculty</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+
+<div class="welcome">
+    <h1>Welcome, Ms Chaitra! 👋</h1>
+    <p>A place to understand student questions, share knowledge and make learning easier.</p>
+    <div class="subject-pill">Data Science</div>
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <div class="stat-icon">📩</div>
+        <h2 id="doubtCount">0</h2>
+        <p>Student Doubts</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">✍️</div>
+        <h2 id="replyCount">0</h2>
+        <p>Replies Given</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <h2>01</h2>
+        <p>Assigned Subject</p>
+    </div>
+</div>
+
+<section id="doubts" class="section active">
+    <div class="section-heading">
+        <h2>Student Doubts</h2>
+        <p>Questions and uploaded images submitted for your subject appear here.</p>
+    </div>
+
+    <div id="doubtList">
+        <p class="empty">Loading student doubts...</p>
+    </div>
+
+    <button class="primary-btn" onclick="loadDoubts()">↻ Refresh Doubts</button>
+</section>
+
+<section id="reply" class="section">
+    <div class="section-heading">
+        <h2>Teacher Reply</h2>
+        <p>Write an answer to the selected student doubt.</p>
+    </div>
+
+    <label>Selected Doubt ID</label>
+    <input id="doubtId" type="text" readonly
+    style="width:100%;padding:12px;border:1px solid #e2deed;border-radius:9px;background:#f8f5ff">
+
+    <label>Student Question</label>
+    <textarea id="question" readonly placeholder="Select a question from Student Doubts"></textarea>
+
+    <label>Your Answer</label>
+    <textarea id="answer" placeholder="Type your explanation here..."></textarea>
+
+    <button class="primary-btn" id="sendButton" onclick="sendReply()">Send Reply →</button>
+    <p id="message" role="status"></p>
+</section>
+
+<section id="replies" class="section">
+    <div class="section-heading">
+        <h2>Replies for Students</h2>
+        <p>Replies saved in the database appear here.</p>
+    </div>
+
+    <div id="replyList">
+        <p class="empty">Loading replies...</p>
+    </div>
+
+    <button class="primary-btn" onclick="loadDoubts()">↻ Refresh Replies</button>
+</section>
+
+</div>
+
+<footer>©️ 2026 QuietConnect | Connecting Students and Teachers</footer>
+
+</main>
+</div>
+
+<script>
+const SUBJECT = "data-science";
+const TEACHER = "Ms Chaitra";
+
+let doubts = [];
+
+function openTab(id, button) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+
+    document.getElementById(id).classList.add("active");
+    button.classList.add("active");
+
+    if (id === "replies") renderReplies();
+}
+
+function selectQuestion(id) {
+    const item = doubts.find(d => Number(d.id) === Number(id));
+
+    if (!item) return;
+
+    document.getElementById("doubtId").value = item.id;
+    document.getElementById("question").value = item.question || "";
+
+    openTab("reply", document.querySelectorAll(".nav-btn")[1]);
+    document.getElementById("answer").focus();
+}
+
+function makeElement(tag, text, className) {
+    const el = document.createElement(tag);
+    el.textContent = text ?? "";
+
+    if (className) el.className = className;
+
+    return el;
+}
+
+function getImageURL(item) {
+    const path = item.image_url || item.image_path || "";
+    if (!path) return "";
+
+    if (/^https?:\/\//i.test(path) || path.startsWith("/")) {
+        return path;
+    }
+
+    return "/" + path.replace(/^\.?\//, "");
+}
+
+function addQuestionImage(card, item) {
+    const imageURL = getImageURL(item);
+    if (!imageURL) return;
+
+    card.appendChild(
+        makeElement("p", "📎 Attached Question Image", "image-label")
+    );
+
+    const image = document.createElement("img");
+    image.className = "question-image";
+    image.src = imageURL;
+    image.alt = "Student uploaded question";
+    image.loading = "lazy";
+
+    image.onerror = () => {
+        image.replaceWith(
+            makeElement("p", "Image could not be loaded.", "meta")
+        );
+    };
+
+    card.appendChild(image);
+}
+
+function isReplied(d) {
+    return Boolean(d.teacher_reply) || d.status === "Answered" || d.status === "Replied";
+}
+
+async function loadDoubts() {
+    const list = document.getElementById("doubtList");
+
+    list.replaceChildren(
+        makeElement("p", "Loading student doubts...", "empty")
+    );
+
+    try {
+        const response = await fetch(
+            "/api/doubts?subject=" + encodeURIComponent(SUBJECT)
+        );
+
+        if (!response.ok) {
+            throw new Error("Server request failed");
+        }
+
+        const data = await response.json();
+
+        doubts = Array.isArray(data) ? data : (data.doubts || []);
+
+        document.getElementById("doubtCount").textContent = doubts.length;
+
+        document.getElementById("replyCount").textContent =
+            doubts.filter(isReplied).length;
+
+        list.replaceChildren();
+
+        if (doubts.length === 0) {
+            list.appendChild(
+                makeElement("p", "No student doubts received yet.", "empty")
+            );
+
+            renderReplies();
+            return;
+        }
+
+        doubts.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+
+            const top = document.createElement("div");
+            top.className = "question-top";
+
+            top.appendChild(
+                makeElement(
+                    "span",
+                    "👤 " + (item.student_name || "Anonymous Student") +
+                    " | Student Code: " + (item.student_code || "Not available"),
+                    "student"
+                )
+            );
+
+            top.appendChild(
+                makeElement(
+                    "span",
+                    isReplied(item) ? "Answered" : "Pending",
+                    isReplied(item) ? "status replied" : "status"
+                )
+            );
+
+            card.appendChild(top);
+
+            card.appendChild(
+                makeElement("p", item.question || "Image-only question")
+            );
+
+            addQuestionImage(card, item);
+
+            card.appendChild(
+                makeElement(
+                    "p",
+                    "Doubt ID: " + item.id +
+                    " | Submitted: " + (item.created_at || "—"),
+                    "meta"
+                )
+            );
+
+            if (item.teacher_reply) {
+                card.appendChild(
+                    makeElement(
+                        "p",
+                        "Teacher reply: " + item.teacher_reply,
+                        "meta"
+                    )
+                );
+            }
+
+            const btn = makeElement("button", "Reply to Doubt →", "reply-link");
+
+            btn.type = "button";
+            btn.addEventListener("click", () => selectQuestion(item.id));
+
+            card.appendChild(btn);
+            list.appendChild(card);
+        });
+
+        renderReplies();
+
+    } catch (error) {
+        list.replaceChildren(
+            makeElement(
+                "p",
+                "Unable to load doubts. The backend must be running and accessible.",
+                "empty"
+            )
+        );
+    }
+}
+
+async function sendReply() {
+    const doubtId = document.getElementById("doubtId").value.trim();
+    const question = document.getElementById("question").value.trim();
+    const reply = document.getElementById("answer").value.trim();
+
+    const message = document.getElementById("message");
+    const button = document.getElementById("sendButton");
+
+    if (!doubtId || !question) {
+        message.textContent = "Please select a student doubt first.";
+        return;
+    }
+
+    if (!reply) {
+        message.textContent = "Please enter your answer.";
+        return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Sending reply...";
+
+    try {
+        const form = new URLSearchParams();
+
+        form.append("doubt_id", doubtId);
+        form.append("teacher_name", TEACHER);
+        form.append("reply", reply);
+
+        const response = await fetch("/api/reply", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: form.toString()
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Reply failed");
+        }
+
+        message.textContent = "Reply submitted successfully!";
+        message.style.color = "#16834b";
+
+        document.getElementById("answer").value = "";
+        document.getElementById("doubtId").value = "";
+        document.getElementById("question").value = "";
+
+        await loadDoubts();
+
+    } catch (error) {
+        message.textContent =
+            "Unable to send reply. Please check the backend connection.";
+
+        message.style.color = "#c03939";
+
+    } finally {
+        button.disabled = false;
+    }
+}
+
+function renderReplies() {
+    const list = document.getElementById("replyList");
+
+    list.replaceChildren();
+
+    const replied = doubts.filter(d => d.teacher_reply);
+
+    if (replied.length === 0) {
+        list.appendChild(
+            makeElement("p", "No database replies available yet.", "empty")
+        );
+
+        return;
+    }
+
+    replied.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "reply-card";
+
+        card.appendChild(makeElement("strong", "Student Question"));
+        card.appendChild(
+            makeElement("p", item.question || "Image-only question")
+        );
+
+        addQuestionImage(card, item);
+
+        card.appendChild(makeElement("strong", "Teacher Answer"));
+        card.appendChild(makeElement("p", item.teacher_reply || ""));
+
+        card.appendChild(
+            makeElement(
+                "small",
+                "Teacher: " + (item.teacher_name || TEACHER) +
+                " | Student Code: " + (item.student_code || "Not available") +
+                " | Doubt ID: " + item.id
+            )
+        );
+
+        list.appendChild(card);
+    });
+}
+
+// ==========================================
+// REAL-TIME NOTIFICATIONS FOR TEACHER
+// ==========================================
+let knownNotificationIds = new Set();
+let isInitialNotifLoad = true;
+
+function escapeHTML(str) {
+    if (!str) return "";
+    return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[m]);
+}
+
+function playNotificationChime() {
+    try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.35);
+    } catch (e) {}
+}
+
+function showToastAlert(title, message, doubtId) {
+    playNotificationChime();
+    let container = document.getElementById("notifToastContainer");
+    if (!container) {
+        container = document.createElement("div");
+        container.id = "notifToastContainer";
+        container.className = "notif-toast-container";
+        document.body.appendChild(container);
+    }
+
+    const toast = document.createElement("div");
+    toast.className = "notif-toast";
+    toast.innerHTML = `
+        <div class="notif-toast-icon">📩</div>
+        <div class="notif-toast-body">
+            <div class="notif-toast-title">${escapeHTML(title)}</div>
+            <div class="notif-toast-desc">${escapeHTML(message)}</div>
+        </div>
+        <button class="notif-toast-close" onclick="this.parentElement.remove()">✕</button>
+    `;
+
+    if (doubtId) {
+        toast.style.cursor = "pointer";
+        toast.onclick = (e) => {
+            if (e.target.classList.contains("notif-toast-close")) return;
+            selectQuestion(doubtId);
+            toast.remove();
+        };
+    }
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        if (toast.parentElement) {
+            toast.style.opacity = "0";
+            toast.style.transform = "translateX(40px)";
+            setTimeout(() => toast.remove(), 300);
+        }
+    }, 6000);
+}
+
+function toggleNotificationDropdown() {
+    const dropdown = document.getElementById("notifDropdown");
+    if (!dropdown) return;
+    const isHidden = dropdown.style.display === "none" || dropdown.style.display === "";
+    dropdown.style.display = isHidden ? "block" : "none";
+}
+
+document.addEventListener("click", function(event) {
+    const wrapper = document.querySelector(".notif-container");
+    const dropdown = document.getElementById("notifDropdown");
+    if (wrapper && dropdown && !wrapper.contains(event.target)) {
+        dropdown.style.display = "none";
+    }
+});
+
+async function fetchTeacherNotifications() {
+    try {
+        const response = await fetch("/api/notifications?type=TEACHER&target=" + encodeURIComponent(SUBJECT));
+        if (!response.ok) return;
+        const data = await response.json();
+        if (!data.success) return;
+
+        const badge = document.getElementById("notifBadge");
+        const list = document.getElementById("notifList");
+        const unreadCount = data.unread_count || 0;
+
+        if (badge) {
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount > 99 ? "99+" : unreadCount;
+                badge.style.display = "block";
+            } else {
+                badge.style.display = "none";
+            }
+        }
+
+        const notifications = data.notifications || [];
+
+        let hasNewDoubts = false;
+        notifications.forEach(n => {
+            if (!knownNotificationIds.has(n.id)) {
+                knownNotificationIds.add(n.id);
+                if (!isInitialNotifLoad && n.is_read === 0) {
+                    showToastAlert(n.title, n.message, n.doubt_id);
+                    hasNewDoubts = true;
+                }
+            }
+        });
+
+        if (hasNewDoubts) {
+            loadDoubts();
+        }
+
+        isInitialNotifLoad = false;
+
+        if (list) {
+            list.replaceChildren();
+            if (notifications.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "notif-empty";
+                empty.textContent = "No notifications yet.";
+                list.appendChild(empty);
+                return;
+            }
+
+            notifications.forEach(n => {
+                const item = document.createElement("div");
+                item.className = "notif-item" + (n.is_read === 0 ? " unread" : "");
+                item.innerHTML = `
+                    <div class="notif-item-icon">📩</div>
+                    <div class="notif-item-content">
+                        <div class="notif-item-title">
+                            <span>${escapeHTML(n.title)}</span>
+                            ${n.is_read === 0 ? '<span style="color:#6c46cd;font-size:16px;">•</span>' : ''}
+                        </div>
+                        <div class="notif-item-text">${escapeHTML(n.message)}</div>
+                        <div class="notif-item-time">${escapeHTML(n.created_at || "")}</div>
+                    </div>
+                `;
+
+                item.onclick = async () => {
+                    await markNotificationAsRead(n.id);
+                    if (n.doubt_id) {
+                        selectQuestion(n.doubt_id);
+                    }
+                    const dropdown = document.getElementById("notifDropdown");
+                    if (dropdown) dropdown.style.display = "none";
+                    fetchTeacherNotifications();
+                };
+
+                list.appendChild(item);
+            });
+        }
+    } catch (e) {}
+}
+
+async function markNotificationAsRead(id) {
+    try {
+        const params = new URLSearchParams();
+        params.append("id", id);
+        await fetch("/api/notifications/mark-read", {
+            method: "POST",
+            headers: {"Content-Type": "application/x-www-form-urlencoded"},
+            body: params.toString()
+        });
+    } catch (e) {}
+}
+
+async function markAllNotificationsRead() {
+    try {
+        const params = new URLSearchParams();
+        params.append("all", "1");
+        params.append("type", "TEACHER");
+        params.append("target", SUBJECT);
+        await fetch("/api/notifications/mark-read", {
+            method: "POST",
+            headers: {"Content-Type": "application/x-www-form-urlencoded"},
+            body: params.toString()
+        });
+        fetchTeacherNotifications();
+    } catch (e) {}
+}
+
+loadDoubts();
+fetchTeacherNotifications();
+setInterval(fetchTeacherNotifications, 5000);
+</script>
+
+</body>
+</html>

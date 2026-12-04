@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuietConnect | Teacher Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff, #e0e7ff);
+    color: #25234a;
+    padding: 35px 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo {
+    display: inline-block;
+    background: #6c63ff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+header h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+header h1 span {
+    color: #6c63ff;
+}
+
+header p {
+    color: #77758e;
+    font-size: 15px;
+}
+
+.section-title {
+    margin-bottom: 20px;
+}
+
+.section-title h2 {
+    font-size: 22px;
+    margin-bottom: 7px;
+}
+
+.section-title p {
+    color: #85839a;
+    font-size: 14px;
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.subject-card {
+    background: rgba(255,255,255,0.9);
+    border: 1px solid #e7e5ff;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(70,60,150,0.08);
+    transition: 0.3s;
+}
+
+.subject-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px rgba(70,60,150,0.15);
+}
+
+.icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: #eeedff;
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.subject-card h3 {
+    font-size: 18px;
+    margin-bottom: 9px;
+}
+
+.teacher {
+    color: #77758e;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.open-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #6c63ff;
+    color: white;
+    padding: 12px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.open-btn:hover {
+    background: #5148e5;
+}
+
+footer {
+    text-align: center;
+    color: #9290a5;
+    font-size: 13px;
+    margin-top: 45px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">QUIETCONNECT</div>
+        <h1>Welcome to <span>Teacher Portal</span></h1>
+        <p>Select your subject to access your individual teacher dashboard.</p>
+    </header>
+
+    <div class="section-title">
+        <h2>Faculty Dashboard</h2>
+        <p>Five subjects · Five individual teacher dashboards</p>
+    </div>
+
+    <div class="subject-grid">
+
+        <div class="subject-card">
+            <div class="icon">💻</div>
+            <h3>Object Oriented Programming using C++</h3>
+            <p class="teacher">Faculty: Ms Hamsa</p>
+            <a href="cpp-dashboard.html" class="open-btn">Open Dashboard →</a>
+        </div>
+
+        <div class="subject-card">
+            <div class="icon">📊</div>
+            <h3>Data Science</h3>
+            <p class="teacher">Faculty: Ms Chaitra</p>
+            <a href="ds-dashboard.html" class="open-btn">Open Dashboard →</a>
+        </div>
+
+        <div class="subject-card">
+            <div class="icon">🤖</div>
+            <h3>Artificial Intelligence</h3>
+            <p class="teacher">Faculty: Ms Lakshmi</p>
+            <a href="ai-dashboard.html" class="open-btn">Open Dashboard →</a>
+        </div>
+
+        <div class="subject-card">
+            <div class="icon">📐</div>
+            <h3>Discrete Mathematics</h3>
+            <p class="teacher">Faculty: Debnarayan Khatua</p>
+            <a href="dm-dashboard.html" class="open-btn">Open Dashboard →</a>
+        </div>
+
+        <div class="subject-card">
+            <div class="icon">🗄️</div>
+            <h3>Advanced Database Management System</h3>
+            <p class="teacher">Faculty: Dr Patil</p>
+            <a href="dbms-dashboard.html" class="open-btn">Open Dashboard →</a>
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 QuietConnect | Student–Teacher Communication Platform
+    </footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuietConnect | Student Registration</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #e8eaff, #f5eaff);
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+}
+
+h1 {
+    color: #5146a5;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    margin: 16px 0 7px;
+    font-weight: bold;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: #5146a5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3f358e;
+}
+
+#result {
+    display: none;
+    margin-top: 22px;
+    padding: 16px;
+    background: #eef8ee;
+    border-radius: 10px;
+    text-align: center;
+}
+
+#studentCode {
+    font-size: 20px;
+    font-weight: bold;
+    color: #286b35;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.message {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+    color: #b00020;
+}
+
+a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #5146a5;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>QuietConnect</h1>
+    <p class="subtitle">Your voice matters. Every question deserves an answer.</p>
+
+    <form id="registrationForm">
+
+        <label for="full_name">Full Name</label>
+        <input
+            type="text"
+            id="full_name"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <label for="usn">University Seat Number (USN)</label>
+        <input
+            type="text"
+            id="usn"
+            placeholder="Enter your USN"
+            required
+        >
+
+        <button type="submit" id="registerBtn">Register</button>
+
+    </form>
+
+    <div id="result">
+        <h3>Registration Successful!</h3>
+        <p>Your Student Code is:</p>
+        <div id="studentCode"></div>
+        <p>Please save this code. You will need it to access your doubts and replies.</p>
+        <button onclick="copyCode()">Copy Student Code</button>
+        <a href="index.html">Continue to Student Home</a>
+    </div>
+
+    <p class="message" id="message"></p>
+
+    <a href="index.html">Already registered? Enter Student Code</a>
+
+</div>
+
+<script>
+const form = document.getElementById("registrationForm");
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const fullName = document.getElementById("full_name").value.trim();
+    const usn = document.getElementById("usn").value.trim();
+    const message = document.getElementById("message");
+    const button = document.getElementById("registerBtn");
+
+    message.textContent = "";
+    button.disabled = true;
+    button.textContent = "Registering...";
+
+    try {
+        const response = await fetch("/api/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                full_name: fullName,
+                usn: usn
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            message.textContent = data.message || "Registration failed.";
+            return;
+        }
+
+        document.getElementById("studentCode").textContent =
+            data.student_code;
+
+        document.getElementById("result").style.display = "block";
+        form.style.display = "none";
+
+        localStorage.setItem(
+            "quietconnect_student_code",
+            data.student_code
+        );
+
+        localStorage.setItem(
+            "quietconnect_student_name",
+            fullName
+        );
+
+    } catch (error) {
+        message.textContent =
+            "Unable to connect to QuietConnect server. Please try again.";
+    } finally {
+        button.disabled = false;
+        button.textContent = "Register";
+    }
+});
+
+function copyCode() {
+    const code = document.getElementById("studentCode").textContent;
+
+    navigator.clipboard.writeText(code)
+        .then(() => alert("Student Code copied!"))
+        .catch(() => alert("Please copy your Student Code manually: " + code));
+}
+</script>
+
+</body>
+</html>

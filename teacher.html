@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuietConnect | Ask Your Doubt</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f2ff;
+    color: #292044;
+    min-height: 100vh;
+}
+
+header {
+    padding: 25px 8%;
+    color: white;
+    background: linear-gradient(120deg, #5125a4, #8964dc);
+}
+
+header h1 {
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.container {
+    max-width: 720px;
+    margin: 35px auto;
+    padding: 15px;
+}
+
+.back {
+    display: inline-block;
+    color: #6335b5;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(60,35,110,.09);
+}
+
+h2 {
+    color: #49258d;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 17px 0 8px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd3f0;
+    border-radius: 9px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 145px;
+    resize: vertical;
+}
+
+.upload-box {
+    border: 2px dashed #b9a4e6;
+    background: #faf8ff;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.upload-box p {
+    color: #777;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.upload-button {
+    display: inline-block;
+    background: #7049c6;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+#questionImage {
+    display: none;
+}
+
+#imagePreview {
+    display: none;
+    margin-top: 18px;
+    text-align: center;
+}
+
+#previewImage {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 10px;
+    border: 1px solid #ddd3f0;
+}
+
+.remove-button {
+    background: #b52e38;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button.submit {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: linear-gradient(120deg,#6334b4,#8962dc);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.optional {
+    color: #888;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.note {
+    background: #f5f0ff;
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 20px;
+    color: #60459a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.codeBox {
+    background: #effaf3;
+    border: 1px solid #bde6ca;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 12px;
+    display: none;
+}
+
+.tracking {
+    background: white;
+    border: 1px dashed #39945c;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 19px;
+    font-weight: bold;
+    text-align: center;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.copy {
+    background: #267b49;
+    color: white;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.codeBox a {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #287548;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.error {
+    color: #b52e38;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    color: #888;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    header { padding: 22px; }
+    .card { padding: 21px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>QuietConnect</h1>
+    <p>Your voice matters. Ask freely, even anonymously.</p>
+</header>
+
+<div class="container">
+
+<a href="index.html" class="back">← Back to Subjects</a>
+
+<div class="card">
+
+<h2 id="subjectTitle">Ask Your Doubt</h2>
+
+<p class="description">
+Share your question with your subject teacher.
+Your name is optional.
+</p>
+
+<form id="doubtForm">
+
+<label for="studentName">
+Your Name <span class="optional">(Optional)</span>
+</label>
+
+<input
+    type="text"
+    id="studentName"
+    placeholder="Leave blank to remain anonymous"
+    maxlength="80"
+>
+
+<label for="question">Your Question</label>
+
+<textarea
+    id="question"
+    placeholder="Write your doubt here..."
+    maxlength="5000"
+    required
+></textarea>
+
+<label>
+Upload Question Image
+<span class="optional">(Optional)</span>
+</label>
+
+<div class="upload-box">
+
+    <div style="font-size:35px;">📷</div>
+
+    <strong>Upload Your Question</strong>
+
+    <p>
+    Choose a handwritten question photo or screenshot.
+    </p>
+
+    <label for="questionImage" class="upload-button">
+        Choose Image
+    </label>
+
+    <input
+        type="file"
+        id="questionImage"
+        accept="image/png,image/jpeg"
+    >
+
+    <p>Supported formats: JPG, JPEG and PNG. Maximum 5 MB.</p>
+
+</div>
+
+<div id="imagePreview">
+
+    <p><strong>Image Preview</strong></p>
+
+    <img id="previewImage" alt="Question image preview">
+
+    <br>
+
+    <button type="button" class="remove-button"
+        onclick="removeImage()">
+        Remove Image
+    </button>
+
+</div>
+
+<button type="submit" class="submit" id="submitButton">
+Submit Doubt
+</button>
+
+</form>
+
+<div class="note">
+Your permanent student code is saved in this browser.
+Use the same code for your future doubts.
+Keep a separate copy somewhere safe.
+</div>
+
+<p class="error" id="errorMessage"></p>
+
+<div class="codeBox" id="codeBox">
+
+<h3>Your permanent student code</h3>
+
+<div class="tracking" id="trackingCode"></div>
+
+<p>
+Use this same code to submit future doubts and check
+all your teacher replies. You will also receive automatic real-time
+notifications on your Home and My Replies pages as soon as your teacher responds!
+</p>
+
+<button type="button" class="copy" onclick="copyCode()">
+Copy Student Code
+</button>
+
+<a href="my-replies.html">
+Check My Doubts & Replies →
+</a>
+
+</div>
+
+</div>
+</div>
+
+<footer>
+QuietConnect © 2026 | Anonymous Student–Teacher Communication
+</footer>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const subject = params.get("subject") || "";
+
+const subjectNames = {
+    "opp-cpp": "Object Oriented Programming using C++",
+    "data-science": "Data Science",
+    "artificial-intelligence": "Artificial Intelligence",
+    "discrete-mathematics": "Discrete Mathematics",
+    "advanced-dbms": "Advanced Database Management System"
+};
+
+document.getElementById("subjectTitle").textContent =
+    subjectNames[subject]
+    ? "Ask Your Doubt - " + subjectNames[subject]
+    : "Ask Your Doubt";
+
+// Load registered student session
+let currentStudent = null;
+try { currentStudent = JSON.parse(localStorage.getItem("quietconnect_student_user") || "null"); } catch(e) {}
+
+let savedStudentCode =
+    (currentStudent && currentStudent.student_id)
+    ? currentStudent.student_id
+    : (localStorage.getItem("quietconnect_student_code") || "");
+
+const form = document.getElementById("doubtForm");
+const button = document.getElementById("submitButton");
+const errorMessage = document.getElementById("errorMessage");
+const codeBox = document.getElementById("codeBox");
+const imageInput = document.getElementById("questionImage");
+
+// Pre-fill student name from registered account
+if (currentStudent && currentStudent.full_name) {
+    const nameInput = document.getElementById("studentName");
+    if (nameInput) {
+        nameInput.value = currentStudent.full_name;
+        nameInput.placeholder = currentStudent.full_name + " (you can leave blank to be anonymous)";
+    }
+}
+
+function displayCode() {
+    if (savedStudentCode) {
+        document.getElementById("trackingCode").textContent =
+            savedStudentCode;
+        codeBox.style.display = "block";
+    }
+}
+
+displayCode();
+
+// Image preview
+imageInput.addEventListener("change", function() {
+
+    const file = imageInput.files[0];
+
+    if (!file) return;
+
+    const allowedTypes = ["image/jpeg", "image/png"];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please select a JPG, JPEG or PNG image.");
+        removeImage();
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert("Image size must be less than 5 MB.");
+        removeImage();
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        document.getElementById("previewImage").src =
+            event.target.result;
+
+        document.getElementById("imagePreview").style.display =
+            "block";
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+function removeImage() {
+    imageInput.value = "";
+    document.getElementById("previewImage").src = "";
+    document.getElementById("imagePreview").style.display = "none";
+}
+
+// Submit doubt
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+    errorMessage.textContent = "";
+
+    if (!subjectNames[subject]) {
+        errorMessage.textContent = "Invalid subject.";
+        return;
+    }
+
+    const question =
+        document.getElementById("question").value.trim();
+
+    const studentName =
+        document.getElementById("studentName").value.trim();
+
+    if (!question) {
+        errorMessage.textContent =
+            "Please enter your question.";
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("subject", subject);
+    formData.append("question", question);
+    formData.append("student_name", studentName);
+
+    if (savedStudentCode) {
+        formData.append("student_code", savedStudentCode);
+    }
+
+    if (imageInput.files.length > 0) {
+        formData.append("question_image", imageInput.files[0]);
+    }
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+
+        const response = await fetch("/api/submit", {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success ||
+            !result.student_code) {
+            throw new Error(
+                result.message || "Submission failed."
+            );
+        }
+
+        // Save permanent student code, NOT individual doubt code.
+        savedStudentCode = result.student_code;
+
+        localStorage.setItem(
+            "quietconnect_student_code",
+            savedStudentCode
+        );
+
+        displayCode();
+
+        form.reset();
+        removeImage();
+
+        codeBox.scrollIntoView({ behavior: "smooth" });
+
+    } catch (error) {
+
+        errorMessage.textContent =
+            error.message ||
+            "Could not connect to the server. Please try again.";
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Submit Doubt";
+
+    }
+
+});
+
+function copyCode() {
+
+    if (!savedStudentCode) return;
+
+    navigator.clipboard.writeText(savedStudentCode)
+        .then(() => alert("Student code copied!"))
+        .catch(() => alert(
+            "Please copy the code manually: " + savedStudentCode
+        ));
+
+}
+
+</script>
+
+</body>
+</html>
